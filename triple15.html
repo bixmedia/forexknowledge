@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TRIPLE 15 — түсиникли саўда цикли: −5% шек, +15% мақсет, тәртип ҳәм тәўекелди басқарыў.">
+<meta name="theme-color" content="#071b2d">
+<title>TRIPLE 15 — Trading System</title>
+<!-- Google Analytics: existing BestForexKR property -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0LYNHERVCD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0LYNHERVCD');
+</script>
+<style>
+:root{--bg:#071b2d;--panel:#102a40;--panel2:#15364d;--text:#eef7fb;--muted:#a9c0cd;--green:#2ce0a1;--red:#ff6c7a;--gold:#ffd166;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#16435a 0,transparent 34%),linear-gradient(160deg,#071b2d,#091522 70%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:900;letter-spacing:2px}.brand b{color:var(--green)}.langs{display:flex;gap:6px}.langs button,.btn{border:1px solid var(--line);background:#102a40;color:var(--text);padding:9px 13px;border-radius:12px;cursor:pointer;font-weight:700}.langs button.active{background:var(--green);color:#06251d;border-color:var(--green)}
+.hero{padding:62px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:15px 0}.hero h1 span{color:var(--green)}.lead{font-size:18px;color:var(--muted);max-width:650px}.hero-card{background:linear-gradient(145deg,#153a50,#0d2438);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 22px 70px #0005}.ratio{font-size:clamp(48px,8vw,76px);font-weight:950;letter-spacing:-4px;text-align:center;color:var(--gold);line-height:1.1}.ratio-label{text-align:center;color:var(--muted);font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}.metric{padding:17px;border-radius:18px;background:#071c2b99;border:1px solid var(--line)}.metric strong{display:block;font-size:34px;line-height:1.2}.metric small{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+section{padding:44px 0}.section-head{max-width:720px;margin-bottom:22px}.section-head h2{font-size:clamp(27px,4vw,40px);margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,var(--panel),#0b2031);border:1px solid var(--line);border-radius:20px;padding:22px}.num{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#1a4656;color:var(--green);font-weight:900}.card h3{margin:13px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.step b{display:block;color:var(--green);margin-bottom:6px}.step span{font-size:13px;color:var(--muted)}
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.controls,.result{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.field{margin:16px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#071b2d;color:var(--text);font-size:17px}.result-big{font-size:clamp(35px,6vw,54px);font-weight:900;color:var(--green);line-height:1.2}.result small{color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.mini{padding:14px;background:#071b2d;border-radius:14px}.mini b{display:block;font-size:20px}.note{border-left:4px solid var(--gold);background:#2b2a1c66;padding:17px 20px;border-radius:0 14px 14px 0;color:#f4e7bc}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{display:flex;gap:12px;align-items:flex-start;background:var(--panel);padding:16px;border-radius:15px;border:1px solid var(--line)}.tick{color:var(--green);font-size:21px;font-weight:900}.rule p{margin:0;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13px}.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:800px){.hero,.calc{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.hero{padding-top:35px}}
+@media(max-width:430px){.flow{grid-template-columns:1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}.metrics{gap:8px}.metric strong{font-size:29px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">BESTFOREXKR <b>•</b> TRADING LAB</div>
+  <nav class="langs" aria-label="Language">
+    <button class="active" data-lang="kaa">ҚҚ</button><button data-lang="ru">RU</button><button data-lang="uz">UZ</button>
+  </nav>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow" data-i18n="eyebrow">ТӘЎЕКЕЛДИ БАСҚАРЫЎ МОДЕЛИ</div>
+    <h1>TRIPLE <span>15</span></h1>
+    <p class="lead" data-i18n="lead">Ҳәр саўда циклинде алдын ала белгиленген шек: −5% ықтимал зыян ҳәм +15% пайда мақсети. Тәртип — системаның тийкарғы қағыйдасы.</p>
+    <a class="btn" href="#rules" data-i18n="cta">Қағыйдаларды көриў ↓</a>
+  </div>
+  <div class="hero-card">
+    <div class="ratio">1 : 3</div><div class="ratio-label" data-i18n="ratio">Потенциал пайда / шекленген тәўекел</div>
+    <div class="metrics">
+      <div class="metric"><strong class="red">−5%</strong><small data-i18n="loss">Цикл бойынша зыян шеги</small></div>
+      <div class="metric"><strong class="green">+15%</strong><small data-i18n="target">Цикл бойынша пайда мақсети</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2 data-i18n="ideaTitle">Система қалай ислейди?</h2><p data-i18n="ideaDesc">Бул — мартингейл емес. Лотты зыяннан кейин автомат түрде көбейтиў қағыйдасы жоқ. Бир цикл ишинде бир неше мәмиле болыўы мүмкин, бирақ барлық мәмилелердиң жәмленген нәтийжеси бақланады.</p></div>
+  <div class="grid">
+    <article class="card"><div class="num">01</div><h3 data-i18n="c1t">Күнлик шек</h3><p data-i18n="c1">Цикл басындағы дәслепки депозиттиң 5%-ы — сол күнги ең үлкен жоспарланған зыян. Шекке жеткенде саўда тоқтайды.</p></article>
+    <article class="card"><div class="num">02</div><h3 data-i18n="c2t">Пайда мақсети</h3><p data-i18n="c2">Дәслепки депозиттиң 15%-ы пайда болғанда цикл тамамланады. Пайда алынады, кейинги цикл жаңа күнде басланады.</p></article>
+    <article class="card"><div class="num">03</div><h3 data-i18n="c3t">Қайта баслаў</h3><p data-i18n="c3">Зыяннан кейин сол күнги саўда қайталанбайды. Келеси циклге дейин үзіліс жасалады. Қарыз ақша менен саўда етпеў керек.</p></article>
+  </div>
+</section>
+
+<section class="wrap" id="process">
+  <div class="section-head"><h2 data-i18n="stepsTitle">Бир күнлик цикл</h2><p data-i18n="stepsDesc">Циклди алдын ала белгиленген тәртип пенен алып барыў.</p></div>
+  <div class="flow">
+    <div class="step"><b data-i18n="s1t">1. Баслаў</b><span data-i18n="s1">Дәслепки депозитти ҳәм 5% / 15% суммаларын есаплаў.</span></div>
+    <div class="step"><b data-i18n="s2t">2. Саўда</b><span data-i18n="s2">Бир неше мәмиле. Ҳәр бир мәмилениң тәўекели улыўма шекке сыяды.</span></div>
+    <div class="step"><b data-i18n="s3t">3. Тоқтатыў</b><span data-i18n="s3">−5% зыян ямаса +15% пайда мақсетине жеткенде саўданы тоқтатыў.</span></div>
+    <div class="step"><b data-i18n="s4t">4. Үзіліс</b><span data-i18n="s4">Нәтийжени жазып қойыў ҳәм келеси күнге дейин саўда етпеў.</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="calculator">
+  <div class="section-head"><h2 data-i18n="calcTitle">Пайда ҳәм зыян калькуляторы</h2><p data-i18n="calcDesc">Өз депозитлериңди ҳәм күнлик нәтийжелерди киргиз. Бул тек сценарий есабы, табыс болжамы емес.</p></div>
+  <div class="calc">
+    <div class="controls">
+      <div class="field"><label for="deposit" data-i18n="deposit">Дәслепки депозит ($)</label><input id="deposit" type="number" min="1" step="1" value="1000"></div>
+      <div class="field"><label for="wins" data-i18n="wins">Пайда менен тамамланған цикллер</label><input id="wins" type="number" min="0" max="31" value="8"></div>
+      <div class="field"><label for="losses" data-i18n="losses">Зыян менен тамамланған цикллер</label><input id="losses" type="number" min="0" max="31" value="12"></div>
+      <p class="note" data-i18n="calcNote">Есап: пайда цикли = депозиттиң +15%-ы; зыян цикли = депозиттиң −5%-ы. Ҳәр цикл дәслепки депозиттен есапланады.</p>
+    </div>
+    <div class="result">
+      <small data-i18n="net">Жәмленген нәтийже</small><div class="result-big" id="net">$600</div>
+      <div class="split">
+        <div class="mini"><small data-i18n="grossWins">Пайда жәмиси</small><b class="green" id="grossWin">+$1,200</b></div>
+        <div class="mini"><small data-i18n="grossLoss">Зыян жәмиси</small><b class="red" id="grossLoss">−$600</b></div>
+        <div class="mini"><small data-i18n="cycles">Цикллер саны</small><b id="total">20</b></div>
+        <div class="mini"><small data-i18n="return">Дәслепки депозитке салыстырғанда</small><b id="pct">+60%</b></div>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:18px" data-i18n="calcFoot">Комиссия, спред, своп, слиппедж ҳәм лимиттен асып кетиў есапқа алынбаған.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="rules">
+  <div class="section-head"><h2 data-i18n="rulesTitle">Тәртип қағыйдалары</h2><p data-i18n="rulesDesc">Қағыйдалар бузылса, бул система емес — тек тәртипсиз саўда болады.</p></div>
+  <div class="rules">
+    <div class="rule"><span class="tick">✓</span><p data-i18n="r1">5% шек — бир мәмиле емес, бир күнлик циклдеги барлық мәмилелердиң жәмленген зыян шеги.</p></div>
+    <div class="rule"><span class="tick">✓</span><p data-i18n="r2">Зыяннан кейин лотты көбейтпеў, жоғалтқанды сол күни қайтарыўға урынбаў.</p></div>
+    <div class="rule"><span class="tick">✓</span><p data-i18n="r3">Пайда мақсетине жеткенде де, зыян шегине жеткенде де сол күнги саўданы тамамлаў.</p></div>
+    <div class="rule"><span class="tick">✓</span><p data-i18n="r4">Нәтийжелерди журналға жазыў; стратегияны демо-есапта кеминде 100 цикл сынаў.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2 data-i18n="truthTitle">Математика — кепиллик емес</h2></div>
+  <div class="note" data-i18n="truth">+15% пайда ҳәм −5% зыян болса, теориялық зыянсызлық шеги шығынлардан алдын 25% табыслы циклди қурайды. Бул тек математикалық шек: нақты мәмилелерде комиссия, спред, слиппедж, бағаның секриўи ҳәм қол менен жабыў кешиги нәтийжени өзгертеди. −5% қол менен жабыўға кепиллик берилмейди; зыян одан асып кетиўи мүмкин. Бул система сынақтан өткен ямаса пайдаға кепиллик беретуғын стратегия деп көрсетилмейди.</div>
+</section>
+</main>
+<footer><div class="wrap footrow"><span>© BestForexKR · TRIPLE 15</span><span data-i18n="disclaimer">Оқыў ҳәм сценарийди есаплаў ушын. Инвестициялық усыныс емес. Қаржы тәўекели бар.</span><a href="https://bixmedia.github.io/forexknowledge/" data-i18n="back">Бас бетке қайтыў</a></div></footer>
+
+<script>
+const translations={
+kaa:{
+eyebrow:"ТӘЎЕКЕЛДИ БАСҚАРЫЎ МОДЕЛИ",lead:"Ҳәр саўда циклинде алдын ала белгиленген шек: −5% ықтимал зыян ҳәм +15% пайда мақсети. Тәртип — системаның тийкарғы қағыйдасы.",cta:"Қағыйдаларды көриў ↓",ratio:"Потенциал пайда / шекленген тәўекел",loss:"Цикл бойынша зыян шеги",target:"Цикл бойынша пайда мақсети",ideaTitle:"Система қалай ислейди?",ideaDesc:"Бул — мартингейл емес. Лотты зыяннан кейин автомат түрде көбейтиў қағыйдасы жоқ. Бир цикл ишинде бир неше мәмиле болыўы мүмкин, бирақ барлық мәмилелердиң жәмленген нәтийжеси бақланады.",c1t:"Күнлик шек",c1:"Цикл басындағы дәслепки депозиттиң 5%-ы — сол күнги ең үлкен жоспарланған зыян. Шекке жеткенде саўда тоқтайды.",c2t:"Пайда мақсети",c2:"Дәслепки депозиттиң 15%-ы пайда болғанда цикл тамамланады. Пайда алынады, кейинги цикл жаңа күнде басланады.",c3t:"Қайта баслаў",c3:"Зыяннан кейин сол күнги саўда қайталанбайды. Келеси циклге дейин үзіліс жасалады. Қарыз ақша менен саўда етпеў керек.",stepsTitle:"Бир күнлик цикл",stepsDesc:"Циклди алдын ала белгиленген тәртип пенен алып барыў.",s1t:"1. Баслаў",s1:"Дәслепки депозитти ҳәм 5% / 15% суммаларын есаплаў.",s2t:"2. Саўда",s2:"Бир неше мәмиле. Ҳәр бир мәмилениң тәўекели улыўма шекке сыяды.",s3t:"3. Тоқтатыў",s3:"−5% зыян ямаса +15% пайда мақсетине жеткенде саўданы тоқтатыў.",s4t:"4. Үзіліс",s4:"Нәтийжени жазып қойыў ҳәм келеси күнге дейин саўда етпеў.",calcTitle:"Пайда ҳәм зыян калькуляторы",calcDesc:"Өз депозитлериңди ҳәм күнлик нәтийжелерди киргиз. Бул тек сценарий есабы, табыс болжамы емес.",deposit:"Дәслепки депозит ($)",wins:"Пайда менен тамамланған цикллер",losses:"Зыян менен тамамланған цикллер",calcNote:"Есап: пайда цикли = депозиттиң +15%-ы; зыян цикли = депозиттиң −5%-ы. Ҳәр цикл дәслепки депозиттен есапланады.",net:"Жәмленген нәтийже",grossWins:"Пайда жәмиси",grossLoss:"Зыян жәмиси",cycles:"Цикллер саны",return:"Дәслепки депозитке салыстырғанда",calcFoot:"Комиссия, спред, своп, слиппедж ҳәм лимиттен асып кетиў есапқа алынбаған.",rulesTitle:"Тәртип қағыйдалары",rulesDesc:"Қағыйдалар бузылса, бул система емес — тек тәртипсиз саўда болады.",r1:"5% шек — бир мәмиле емес, бир күнлик циклдеги барлық мәмилелердиң жәмленген зыян шеги.",r2:"Зыяннан кейин лотты көбейтпеў, жоғалтқанды сол күни қайтарыўға урынбаў.",r3:"Пайда мақсетине жеткенде де, зыян шегине жеткенде де сол күнги саўданы тамамлаў.",r4:"Нәтийжелерди журналға жазыў; стратегияны демо-есапта кеминде 100 цикл сынаў.",truthTitle:"Математика — кепиллик емес",truth:"+15% пайда ҳәм −5% зыян болса, теориялық зыянсызлық шеги шығынлардан алдын 25% табыслы циклди қурайды. Бул тек математикалық шек: нақты мәмилелерде комиссия, спред, слиппедж, бағаның секриўи ҳәм қол менен жабыў кешиги нәтийжени өзгертеди. −5% қол менен жабыўға кепиллик берилмейди; зыян одан асып кетиўи мүмкин. Бул система сынақтан өткен ямаса пайдаға кепиллик беретуғын стратегия деп көрсетилмейди.",disclaimer:"Оқыў ҳәм сценарийди есаплаў ушын. Инвестициялық усыныс емес. Қаржы тәўекели бар.",back:"Бас бетке қайтыў"},
+ru:{
+eyebrow:"МОДЕЛЬ УПРАВЛЕНИЯ РИСКОМ",lead:"Заранее заданные границы каждого торгового цикла: −5% допустимого убытка и +15% целевой прибыли. Дисциплина — главное правило системы.",cta:"Посмотреть правила ↓",ratio:"Потенциальная прибыль / ограниченный риск",loss:"Лимит убытка за цикл",target:"Цель прибыли за цикл",ideaTitle:"Как работает система?",ideaDesc:"Это не классический мартингейл: здесь нет автоматического увеличения лота после убытка. В одном цикле может быть несколько сделок, но учитывается их общий результат.",c1t:"Дневной лимит",c1:"5% от первоначального депозита на начало цикла — максимально запланированный убыток за день. При достижении лимита торговля прекращается.",c2t:"Цель прибыли",c2:"При достижении прибыли 15% от первоначального депозита цикл завершается. Прибыль выводится, новый цикл начинается в следующий день.",c3t:"Новый цикл",c3:"После убытка торговля в этот день не возобновляется. До следующего цикла — перерыв. Не торгуйте на заёмные деньги.",stepsTitle:"Один дневной цикл",stepsDesc:"Работа по заранее установленной последовательности.",s1t:"1. Старт",s1:"Рассчитать первоначальный депозит и суммы 5% / 15%.",s2t:"2. Торговля",s2:"Несколько сделок. Риск каждой сделки укладывается в общий лимит.",s3t:"3. Остановка",s3:"Прекратить торговлю при −5% убытка или достижении цели +15%.",s4t:"4. Перерыв",s4:"Записать результат и не торговать до следующего дня.",calcTitle:"Калькулятор прибыли и убытка",calcDesc:"Введите депозит и результаты циклов. Это расчёт сценария, а не прогноз доходности.",deposit:"Первоначальный депозит ($)",wins:"Прибыльные циклы",losses:"Убыточные циклы",calcNote:"Расчёт: прибыльный цикл = +15% первоначального депозита; убыточный = −5%. Каждый цикл считается от первоначальной суммы.",net:"Итоговый результат",grossWins:"Сумма прибыли",grossLoss:"Сумма убытков",cycles:"Количество циклов",return:"К первоначальному депозиту",calcFoot:"Комиссии, спред, своп, проскальзывание и превышение лимита не учтены.",rulesTitle:"Правила дисциплины",rulesDesc:"Без соблюдения правил это уже не система, а хаотичная торговля.",r1:"Лимит 5% — это не риск одной сделки, а общий убыток всех сделок за дневной цикл.",r2:"Не увеличивать лот после убытка и не пытаться отыграться в тот же день.",r3:"Завершать торговлю как при достижении цели прибыли, так и при достижении лимита убытка.",r4:"Вести журнал результатов; проверить стратегию минимум на 100 циклах на демосчёте.",truthTitle:"Математика — не гарантия",truth:"При цели +15% и убытке −5% теоретическая точка безубыточности составляет 25% успешных циклов до учёта издержек. Это лишь математический порог: комиссии, спред, проскальзывание, гэпы и задержка ручного закрытия меняют результат. Ручное закрытие не гарантирует, что убыток останется ровно −5%; он может оказаться больше. Система не является проверенной и не гарантирует прибыль.",disclaimer:"Для обучения и расчёта сценариев. Не инвестиционная рекомендация. Торговля связана с финансовым риском.",back:"На главную"},
+uz:{
+eyebrow:"RISKNI BOSHQARISH MODELI",lead:"Har bir savdo sikli uchun oldindan belgilangan chegara: −5% zarar limiti va +15% foyda maqsadi. Intizom — tizimning asosiy qoidasi.",cta:"Qoidalarni ko‘rish ↓",ratio:"Potensial foyda / cheklangan risk",loss:"Sikl bo‘yicha zarar limiti",target:"Sikl bo‘yicha foyda maqsadi",ideaTitle:"Tizim qanday ishlaydi?",ideaDesc:"Bu klassik martingeyl emas: zarar ortidan lotni avtomatik oshirish qoidasi yo‘q. Bir siklda bir nechta bitim bo‘lishi mumkin, ammo ularning umumiy natijasi hisoblanadi.",c1t:"Kunlik limit",c1:"Sikl boshidagi dastlabki depozitning 5 foizi — kun uchun rejalashtirilgan maksimal zarar. Limitga yetganda savdo to‘xtaydi.",c2t:"Foyda maqsadi",c2:"Dastlabki depozitning 15 foizi foyda bo‘lganda sikl tugaydi. Foyda yechib olinadi, yangi sikl keyingi kuni boshlanadi.",c3t:"Yangi sikl",c3:"Zarardan keyin shu kuni savdo qayta boshlanmaydi. Keyingi siklgacha tanaffus qilinadi. Qarz pul bilan savdo qilmang.",stepsTitle:"Bir kunlik sikl",stepsDesc:"Oldindan belgilangan ketma-ketlikka rioya qilish.",s1t:"1. Boshlash",s1:"Dastlabki depozit va 5% / 15% summalarini hisoblash.",s2t:"2. Savdo",s2:"Bir nechta bitim. Har bir bitim riski umumiy limit ichida bo‘ladi.",s3t:"3. To‘xtash",s3:"−5% zarar yoki +15% foyda maqsadiga yetganda savdoni to‘xtatish.",s4t:"4. Tanaffus",s4:"Natijani yozib qo‘yish va keyingi kungacha savdo qilmaslik.",calcTitle:"Foyda va zarar kalkulyatori",calcDesc:"Depozit va sikl natijalarini kiriting. Bu ssenariy hisobi, daromad prognozi emas.",deposit:"Dastlabki depozit ($)",wins:"Foyda bilan tugagan sikllar",losses:"Zarar bilan tugagan sikllar",calcNote:"Hisob: foydali sikl = dastlabki depozitning +15%i; zararli sikl = −5%. Har bir sikl dastlabki summadan hisoblanadi.",net:"Yakuniy natija",grossWins:"Jami foyda",grossLoss:"Jami zarar",cycles:"Sikllar soni",return:"Dastlabki depozitga nisbatan",calcFoot:"Komissiya, spred, svop, sirpanish va limitdan oshish hisobga olinmagan.",rulesTitle:"Intizom qoidalari",rulesDesc:"Qoidalarga rioya qilinmasa, bu tizim emas — tartibsiz savdo bo‘ladi.",r1:"5% limit bitta bitim riski emas, bir kunlik sikldagi barcha bitimlarning umumiy zarar limitidir.",r2:"Zarardan keyin lotni oshirmaslik va shu kuni yo‘qotilgan pulni qaytarishga urinmaslik.",r3:"Foyda maqsadiga ham, zarar limitiga ham yetganda kunlik savdoni tugatish.",r4:"Natijalarni jurnalga yozish; strategiyani demo hisobda kamida 100 sikl sinash.",truthTitle:"Matematika — kafolat emas",truth:"+15% foyda va −5% zarar sharoitida xarajatlardan oldingi nazariy zararsizlik nuqtasi 25% muvaffaqiyatli sikldir. Bu faqat matematik chegara: komissiya, spred, sirpanish, narx uzilishi va qo‘lda yopish kechikishi natijani o‘zgartiradi. Qo‘lda yopish zarar aynan −5% bo‘lishini kafolatlamaydi; zarar bundan oshishi mumkin. Bu tizim sinovdan o‘tgan yoki foydani kafolatlaydigan strategiya sifatida taqdim etilmaydi.",disclaimer:"Ta’lim va ssenariy hisoblari uchun. Investitsiya tavsiyasi emas. Savdo moliyaviy xavfga ega.",back:"Bosh sahifaga qaytish"}
+};
+let lang="kaa";
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[l][k])el.textContent=translations[l][k]});document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l))}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+const $=id=>document.getElementById(id);
+function money(n){return (n<0?"−":"+")+"$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2})}
+function calc(){const d=Math.max(0,Number($("deposit").value)||0),w=Math.max(0,Math.floor(Number($("wins").value)||0)),l=Math.max(0,Math.floor(Number($("losses").value)||0));const p=d*.15*w,z=d*.05*l,net=p-z;$("net").textContent=money(net);$("grossWin").textContent=money(p);$("grossLoss").textContent=money(-z);$("total").textContent=w+l;$("pct").textContent=(d?((net/d)*100).toFixed(1):"0")+"%";$("net").style.color=net>=0?"var(--green)":"var(--red)"}
+["deposit","wins","losses"].forEach(id=>$(id).addEventListener("input",calc));calc();
+</script>
+</body>
+</html>
